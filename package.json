@@ -1,18 +1,11 @@
 {
-  "name": "asl-front",
-  "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "name": "asl-academy",
+  "version": "1.1.0",
+  "private": true,
+  "description": "ASL Academy \u2014 bilingual (English/Arabic) landing page for an online English academy",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack"
+    "start": "npx serve ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "webpack": "^5.90.1",
-    "webpack-cli": "^5.1.4"
-  },
-  "dependencies": {}
+  "author": "Hossam Ayman",
+  "license": "ISC"
 }

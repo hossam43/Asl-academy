@@ -1,5 +1,4 @@
 import { ob } from "./intersectionObserver.js";
-("use strict");
 const headerEl = document.querySelector(".header");
 const btnNavEl = document.querySelector(".btn-mobile-nav");
 
@@ -32,12 +31,12 @@ const obs = new IntersectionObserver(
 );
 obs.observe(sectionHeroEl);
 
-window.addEventListener("load", function () {
-  // Hide the preloader after all resources are loaded
-  var preloader = document.getElementById("preloader");
-  // Add the dynamic LI elements and apply animations
+// ── Preloader: animated book ───────────────────────────────────
+// Build the page-flip animation right away (this module runs once the HTML
+// is parsed), then hide the preloader when every resource has loaded.
+const preloader = document.getElementById("preloader");
+(function buildBookPreloader() {
   const book = preloader.querySelector(".book");
-  console.log(book);
   const ulPre = document.createElement("ul");
   ulPre.style.margin = "0";
   ulPre.style.padding = "0";
@@ -67,6 +66,7 @@ window.addEventListener("load", function () {
   }
 
   // Add dynamic keyframes
+  let keyframesCSS = "";
   for (let i = 1; i < numLIs; i++) {
     const delay = i * 1.86;
     const delayAfter = i * 1.74;
@@ -83,12 +83,20 @@ window.addEventListener("load", function () {
       }
     }`;
 
-    const styleSheet = document.styleSheets[0];
-    styleSheet.insertRule(keyframes, styleSheet.cssRules.length);
+    keyframesCSS += keyframes;
   }
 
+  // Our own <style> tag: document.styleSheets[0] is the cross-origin Google
+  // Fonts sheet, and reading its cssRules throws a SecurityError — which used
+  // to stop this function before the preloader was hidden (page stuck on load).
+  const style = document.createElement("style");
+  style.textContent = keyframesCSS;
+  document.head.appendChild(style);
+
   book.appendChild(ulPre);
-  // Add this line to hide the preloader
+})();
+
+window.addEventListener("load", () => {
   preloader.style.display = "none";
 });
 // GSA
@@ -342,18 +350,20 @@ languageSelector.addEventListener("change", (event) => {
   localStorage.setItem("lang", event.target.value);
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const language = localStorage.getItem("lang") || "en"; // اذا لم تكن اللغة متوفرة استخدم الانجليزية
-  setLanguage(language);
-});
+// Module scripts run after the HTML is parsed, so the saved language can be
+// applied straight away (اذا لم تكن اللغة متوفرة استخدم الانجليزية)
+const savedLanguage = localStorage.getItem("lang") || "en";
 
 const setLanguage = (language) => {
   const elements = document.querySelectorAll("[data-i18n]");
   elements.forEach((element) => {
     const translationKey = element.getAttribute("data-i18n");
-    element.textContent = translations[language][translationKey];
+    const text = translations[language]?.[translationKey];
+    if (text) element.textContent = text; // keep the HTML text if a key is missing
   });
+  document.documentElement.lang = language;
   document.dir = language === "ar" ? "rtl" : "ltr";
+  languageSelector.value = language; // keep the dropdown in sync
   // Clear existing styles
 
   if (language === "ar") {
@@ -363,9 +373,9 @@ const setLanguage = (language) => {
     modal.style.paddingRight = "6rem";
     modal.style.paddingLeft = "0";
   }
-
-  console.log(language);
 };
+
+setLanguage(savedLanguage);
 
 // gsap animation
 
@@ -403,14 +413,3 @@ const optionsList = {
   threshold: 0.1,
 };
 ob(allSection, "element--hidden", optionsList);
-
-// Magnatic effect
-
-const magneticButton = document.getElementById("magnetic-btn");
-
-magneticButton.addEventListener("mousemove", (e) => {
-  let x = e.offsetX,
-    y = e.offsetY;
-  let btnWidth = magneticButton.width;
-  let btnHeight = magneticButton.height;
-});
