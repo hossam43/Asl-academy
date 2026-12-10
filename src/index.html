@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
     />
     <link rel="icon" href="../assets/icons/favicon.png" />
     <link rel="apple-touch-icon" href="../assets/icons/favicon-192.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,20 +20,20 @@
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/queries.css" />
     <!-- connect to GSAP and lenis -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="./main.js" type="module"></script>
     <title>ASL &mdash; Academy</title>
   </head>
   <body>
-    <a href="register.html" class="btn">Sinup now</a>
+    <a href="#membership" class="btn" data-i18n="signupNow">Sign up now</a>
 
     <header class="header">
       <a href="#">
         <img
           src="../assets/images/logo.png"
           class="logo"
-          alt="the asl academey website logo"
+          alt="ASL Academy logo"
         />
       </a>
       <nav class="main-nav">
@@ -191,10 +191,10 @@
                 >Join Now</a
               >
               <a
-                href="#membership"
-                class="btn btn--full margin-right-sm"
-                data-i18n="join"
-                >Join Now</a
+                href="#courses"
+                class="btn btn--outline margin-right-sm"
+                data-i18n="exploreCourses"
+                >Explore Courses</a
               >
             </div>
           </div>
@@ -956,7 +956,7 @@
               ></a>
             </li>
             <li>
-              <a class="footer-link" href="https://wa.me/1015882767"
+              <a class="footer-link" href="https://wa.me/201015882767"
                 ><ion-icon class="social-icon" name="logo-whatsapp"></ion-icon
               ></a>
             </li>
@@ -968,11 +968,11 @@
         <div class="address-col">
           <p class="footer-heading" data-i18n="footerLinkTC">Contact us</p>
           <address class="contacts">
-            <p data-i18n="footerLinkC1">online academey</p>
+            <p data-i18n="footerContact">Online academy</p>
             <p>
               <a class="footer-link" href="tel:+201015882767">+201015882767</a>
               <br />
-              <a class="footer-link" href="mailto:hello@omnifood.com"
+              <a class="footer-link" href="mailto:asl.academy.net@gmail.com"
                 >asl.academy.net@gmail.com</a
               >
             </p>
@@ -1003,7 +1003,7 @@
           <ul class="footer-nav">
             <li>
               <a class="footer-link" href="#" data-i18n="footerLinkC1"
-                >About ASL academey</a
+                >About ASL Academy</a
               >
             </li>
             <li>
@@ -1013,7 +1013,7 @@
             </li>
             <li>
               <a class="footer-link" href="#" data-i18n="footerLinkC3"
-                >Careerers</a
+                >Careers</a
               >
             </li>
           </ul>
@@ -1093,7 +1093,7 @@
         ></a>
 
         <a
-          href="https://wa.me/1015882767"
+          href="https://wa.me/201015882767"
           class="btn-s"
           style="background: #25d366"
         >
@@ -1102,12 +1102,6 @@
       </div>
     </div>
 
-    <section class="div1"></section>
-    <section class="div2">
-      <div class="square"></div>
-      <div class="square2"></div>
-    </section>
-    <button id="magnetic-btn" class="btn">Magnetic Hover</button>
     <script
       type="module"
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
